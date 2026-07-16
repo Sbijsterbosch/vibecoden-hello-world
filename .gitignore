@@ -1,0 +1,10 @@
+# Lokale Claude Code / harnas-config (machine-specifiek, hoort niet in de repo)
+.claude/
+
+# Secrets — nooit committen
+.env
+.env.*
+
+# OS-rommel
+Thumbs.db
+.DS_Store

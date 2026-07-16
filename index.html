@@ -1,0 +1,123 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hello World — Vibecoden</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #8b5cf6;
+    --accent-2: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 20%, #1e293b, var(--bg));
+    color: var(--text);
+    padding: 1.5rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 1.75rem;
+  }
+
+  button {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+  }
+
+  #reactie {
+    margin-top: 1.5rem;
+    min-height: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+
+  footer {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
+
+<div class="card">
+  <span class="badge">Hello World</span>
+  <h1>Vibecoden 🚀</h1>
+  <p>
+    Vibecoden is programmeren op gevoel: je beschrijft in gewone taal wat je
+    wilt, en de code ontstaat al doende — met vallen en opstaan. Deze pagina is
+    daar het simpelste voorbeeld van.
+  </p>
+  <button onclick="geefVibe()">Geef me een vibe ✨</button>
+  <div id="reactie"></div>
+  <footer>Gemaakt als eerste stapje in vibecoden.</footer>
+</div>
+
+<script>
+  const vibes = [
+    "Klein beginnen, groot dromen. 🌱",
+    "Fouten zijn gewoon features-in-wording. 🐛→🦋",
+    "Werkt het? Ship it. Werkt het niet? Leer het. 🔁",
+    "Code is 10% typen, 90% snappen wat je wilt. 🧠",
+    "Vandaag Hello World, morgen de wereld. 🌍",
+  ];
+
+  function geefVibe() {
+    const i = Math.floor(Math.random() * vibes.length);
+    document.getElementById("reactie").textContent = vibes[i];
+  }
+</script>

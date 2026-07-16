@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vibe Coding Advanced — Samenvatting Dag 1 &amp; 2</title>
+<style>
+  :root {
+    --ink: #1a2233;
+    --ink-soft: #4a5568;
+    --muted: #6b7280;
+    --line: #e5e8ee;
+    --line-soft: #eef1f6;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --brand: #1f4b8e;
+    --brand-soft: #eaf1fb;
+    --brand-ink: #143567;
+    --accent: #c9782f;
+    --accent-soft: #fbf0e4;
+    --accent-ink: #8a4d16;
+    --ok: #1d7a5a;
+    --ok-soft: #e6f4ee;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); }
+
+  /* Header */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 18px;
+    letter-spacing: -.5px;
+    flex: none;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-text strong { font-size: 15px; letter-spacing: -.2px; }
+  .brand-text span { font-size: 12px; color: var(--muted); }
+  .topbar nav { margin-left: auto; display: flex; gap: 22px; }
+  .topbar nav a { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .topbar nav a:hover { color: var(--brand); }
+  @media (max-width: 640px) { .topbar nav { display: none; } }
+
+  /* AI banner */
+  .ai-banner {
+    background: linear-gradient(90deg, #1f4b8e, #2c63b6);
+    color: #fff;
+  }
+  .ai-banner-inner {
+    max-width: 1080px; margin: 0 auto;
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px;
+  }
+  .ai-badge {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: .3px;
+    flex: none;
+  }
+  .ai-banner-inner span { opacity: .95; }
+
+  /* Hero */
+  .hero {
+    max-width: 1080px; margin: 0 auto;
+    padding: 44px 24px 20px;
+  }
+  .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .5px;
+    text-transform: uppercase; color: var(--brand);
+    margin: 0 0 10px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -.8px;
+    line-height: 1.15;
+  }
+  .hero p.lead {
+    margin: 0 0 22px;
+    font-size: 18px; color: var(--ink-soft);
+    max-width: 720px;
+  }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 14px;
+    font-size: 13px; color: var(--ink-soft);
+    display: inline-flex; align-items: center; gap: 7px;
+    box-shadow: var(--shadow);
+  }
+  .pill b { color: var(--ink); font-weight: 600; }
+
+  /* Level selector */
+  .levelbar {
+    max-width: 1080px; margin: 26px auto 0;
+    padding: 18px 24px 6px;
+  }
+  .levelbar-label {
+    display: block;
+    font-size: 13px; font-weight: 600; letter-spacing: .3px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .level-btns {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .level-btns { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 380px) { .level-btns { grid-template-columns: 1fr; } }
+  .level-btn {
+    appearance: none; cursor: pointer;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px;
+    text-align: left; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 11px;
+    transition: border-color .15s, background .15s, transform .05s;
+    color: var(--ink);
+  }
+  .level-btn:hover { border-color: #cdd6e6; }
+  .level-btn:active { transform: translateY(1px); }
+  .level-btn .lv-num {
+    width: 28px; height: 28px; border-radius: 8px; flex: none;
+    display: grid; place-items: center;
+    background: var(--brand-soft); color: var(--brand-ink);
+    font-weight: 700; font-size: 15px;
+  }
+  .level-btn .lv-label { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+  .level-btn[aria-pressed="true"] {
+    background: var(--brand); border-color: var(--brand); color: #fff;
+  }
+  .level-btn[aria-pressed="true"] .lv-num {
+    background: rgba(255,255,255,.22); color: #fff;
+  }
+  .persona {
+    max-width: 1080px; margin: 14px auto 0;
+    padding: 0 24px;
+    font-size: 15px; color: var(--ink-soft);
+  }
+  .persona b { color: var(--ink); }
+
+  /* Layout */
+  main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 60px; }
+  .section-head { margin: 40px 0 18px; scroll-margin-top: 80px; }
+  .section-head h2 {
+    margin: 0; font-size: 24px; letter-spacing: -.4px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-head .num {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--brand-soft); color: var(--brand-ink);
+    display: grid; place-items: center; font-size: 15px; font-weight: 700;
+    flex: none;
+  }
+  .section-head p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    margin: 0 0 10px; font-size: 17px; letter-spacing: -.2px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card .ico {
+    width: 30px; height: 30px; border-radius: 8px; flex: none;
+    display: grid; place-items: center; font-size: 16px;
+    background: var(--brand-soft);
+  }
+  .card p { margin: 0 0 10px; color: var(--ink-soft); font-size: 15px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 15px; }
+  .card ul li { margin-bottom: 6px; }
+  .card ul li:last-child { margin-bottom: 0; }
+  .span2 { grid-column: 1 / -1; }
+
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    padding: 2px 9px; border-radius: 6px; margin-left: auto;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+  code {
+    background: var(--line-soft); padding: 1px 6px; border-radius: 5px;
+    font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: .9em;
+    color: var(--brand-ink);
+  }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px; margin: 20px 0;
+    color: var(--accent-ink); font-size: 15px;
+  }
+  .callout b { color: var(--accent-ink); }
+
+  /* Preview days */
+  .day-preview {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .day-preview .dp-head {
+    padding: 20px 24px; display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .dp-badge {
+    width: 46px; height: 46px; border-radius: 10px; flex: none;
+    display: grid; place-items: center; font-weight: 700; font-size: 18px;
+    background: var(--brand); color: #fff;
+  }
+  .dp-badge.d3 { background: var(--accent); }
+  .day-preview .dp-head h3 { margin: 0; font-size: 18px; }
+  .day-preview .dp-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .day-preview .dp-body { padding: 18px 24px 22px; }
+  .day-preview .dp-body ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 15px; }
+  .day-preview .dp-body ul li { margin-bottom: 8px; }
+  .preview-note {
+    font-size: 13px; color: var(--muted);
+    background: var(--line-soft); border-radius: 8px;
+    padding: 10px 14px; margin-top: 14px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  footer .f-inner {
+    max-width: 1080px; margin: 0 auto; padding: 24px;
+    font-size: 13px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+  <div class="ai-banner">
+    <div class="ai-banner-inner">
+      <span class="ai-badge">AI-GEGENEREERD</span>
+      <span>Dit appje is met AI gegenereerd — een geautomatiseerde samenvatting van de lesstof, bedoeld als naslag. Controleer belangrijke details altijd in het originele cursusmateriaal.</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">VC</div>
+      <div class="brand-text">
+        <strong>Vibe Coding Advanced</strong>
+        <span>TwoFeetUp · Beeckestijn</span>
+      </div>
+      <nav>
+        <a href="#dag1">Dag 1</a>
+        <a href="#dag2">Dag 2</a>
+        <a href="#vervolg">Dag 3</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Cursussamenvatting</p>
+    <h1>Dag 1 &amp; 2 — Van prototype naar live applicatie</h1>
+    <p class="lead" id="lead"></p>
+    <div class="meta-row">
+      <span class="pill">📅 <b>14–15 juli 2026</b></span>
+      <span class="pill">🎯 Niveau <b>gevorderd</b></span>
+      <span class="pill">🛠️ Tools: <b>Claude Desktop &amp; Codex</b></span>
+      <span class="pill">📚 <b>3-daagse</b> training</span>
+    </div>
+  </section>
+
+  <div class="levelbar" role="group" aria-label="Kies je ervaringsniveau">
+    <span class="levelbar-label">📖 Bekijk deze samenvatting op jouw niveau</span>
+    <div class="level-btns" id="levelBtns"></div>
+  </div>
+  <p class="persona" id="persona"></p>
+
+  <main id="content"></main>
+
+  <footer>
+    <div class="f-inner">
+      <span>Vibe Coding Advanced · TwoFeetUp / Beeckestijn — cursussamenvatting</span>
+      <span id="footerNote"></span>
+    </div>
+  </footer>
+
+<script>
+/* ------------------------------------------------------------------ *
+ *  Inhoud per ervaringsniveau. Dezelfde lesstof, telkens opnieuw
+ *  geformuleerd — van "nooit van AI gehoord" tot "doorgewinterde
+ *  vibe coder". De schakelaar hierboven wisselt tussen deze versies.
+ * ------------------------------------------------------------------ */
+
+const PREVIEW_NOTE = "ℹ️ De inhoud van dag 3 is een vooruitblik zoals aangekondigd op dag 2. Zodra de definitieve lesstof beschikbaar is, wordt deze samenvatting bijgewerkt.";
+
+const LEVELS = {
+
+  /* ============================= NIVEAU 1 ============================= */
+  1: {
+    short: "Nieuw met AI",
+    persona: "voor wie nog nooit met AI heeft gewerkt. Alles in gewone taal, met voorbeelden uit het dagelijks leven — geen vaktermen.",
+    lead: "Ik heb geleerd hoe je de computer dingen voor je laat maken door het gewoon in normale taal te vragen — zoals je een heel handige assistent iets zou vragen. Hier lees je in gewone woorden wat ik heb gedaan.",
+    days: [
+      {
+        id: "dag1", num: "1", title: "Dag 1 — Kennismaken",
+        intro: "Wat is dit eigenlijk, en hoe werkt het?",
+        callout: "<b>De kern van de dag:</b> ik zeg <b>wát</b> ik wil, en de computer bedenkt <b>hóé</b>. Ik hoef zelf geen computertaal te kennen.",
+        cards: [
+          { icon:"🤖", title:"Wat is AI?", html:"<p>AI is een computerprogramma dat gewone taal begrijpt en zelf antwoorden en teksten kan maken. Je typt een vraag of opdracht in normale mensentaal, en het programma reageert of maakt iets voor je.</p><p>Denk aan een heel behulpzame assistent die razendsnel werkt en nooit moe wordt.</p>" },
+          { icon:"🗣️", title:"Jij vraagt, de computer maakt", html:"<p>Ik hoef niet te weten hóé de computer iets in elkaar zet. Ik zeg gewoon wát ik wil — bijvoorbeeld: <em>“maak een pagina waar mensen een berichtje kunnen achterlaten”</em> — en het programma regelt de rest.</p><p>Mijn taak is vooral: goed uitleggen wat ik wil, en daarna controleren of het klopt.</p>" },
+          { icon:"🍽️", title:"Hoe zit zo'n app in elkaar?", html:"<p>Een app (een programma op je scherm) is een beetje als een restaurant:</p><ul><li>Wat je op je scherm ziet, is de <b>eetzaal</b>.</li><li>Waar het echte werk gebeurt, is de <b>keuken</b>.</li><li>De <b>obers</b> brengen berichten heen en weer.</li></ul><p>Het mooie: de computer bouwt dit allemaal voor je.</p>" },
+          { icon:"📋", title:"Eerst afspraken, dan bouwen", html:"<p>Voordat de computer begint, laat ik hem me eerst vragen stellen over wat ik precies wil. Zo weten we zeker dat we hetzelfde bedoelen.</p><p>Net als goede afspraken maken met een aannemer vóórdat de verbouwing begint.</p>" },
+          { icon:"🛟", title:"Een vangnet, zodat er niks kapotgaat", html:"<p>De computer bewaart automatisch tussenversies van mijn werk. Gaat er iets mis, dan kan ik altijd terug naar hoe het eerst was.</p><p>Het is als een héél goede “ongedaan maken”-knop voor je hele project.</p>" },
+          { icon:"🔒", title:"Voorzichtig met privé-informatie", html:"<p>Sommige AI onthoudt wat je intypt. Daarom stop ik geen privé- of geheime informatie zomaar in de computer.</p><p>Belangrijke gegevens (zoals namen of wachtwoorden) houd ik apart en goed beschermd.</p>" }
+        ]
+      },
+      {
+        id: "dag2", num: "2", title: "Dag 2 — De computer laten onthouden",
+        intro: "Hoe zorg je dat informatie bewaard blijft?",
+        callout: "<b>De kern van de dag:</b> een gewone pagina <b>vergeet</b> alles zodra je 'm opnieuw opent. Ik heb geleerd hoe je de computer dingen laat <b>onthouden</b> — en veilig houdt.",
+        cards: [
+          { icon:"📖", title:"Ik maakte een gastenboek", html:"<p>Ik heb een pagina gemaakt waar mensen een naam en een berichtje kunnen achterlaten — net als een gastenboek bij een tentoonstelling of een bruiloft.</p>" },
+          { icon:"🧠", title:"Waarom de pagina alles “vergat”", html:"<p>In het begin verdween elk berichtje zodra je de pagina opnieuw opende. Een gewone pagina heeft namelijk geen geheugen.</p><p>Dát was het probleem dat we gingen oplossen.</p>" },
+          { icon:"🗄️", title:"Een digitale kaartenbak", html:"<p>De oplossing heet een <b>database</b>: een soort digitale kaartenbak die alles netjes bewaart, óók als je de computer uitzet.</p><p>Zo blijven de berichtjes gewoon staan.</p>" },
+          { icon:"☁️", title:"Van mijn laptop naar internet", html:"<p>Eerst stond die kaartenbak alleen op mijn eigen laptop. We hebben hem verhuisd naar internet (“de cloud”).</p><p>Voordeel: de informatie is altijd bereikbaar en verdwijnt niet als mijn laptop uitvalt.</p>" },
+          { icon:"🔑", title:"Wie mag wat zien?", html:"<p>We hebben een slot op de deur gezet: mensen moeten eerst inloggen, en iedereen ziet alleen zijn eigen spullen.</p><p>Belangrijk, want anders zou iemand bij de gegevens van een ander kunnen.</p>" },
+          { icon:"🛡️", title:"Veilig maken", html:"<p>De computer kan ook fouten maken die gevaarlijk zijn. Daarom heb ik geleerd om altijd te laten controleren of alles veilig is vóórdat ik iets met anderen deel.</p>" }
+        ]
+      },
+      {
+        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
+        intro: "Wat ga ik morgen doen?",
+        preview: {
+          badge:"3", cls:"d3", title:"Dag 3 — Online zetten",
+          sub:"Van iets op mijn eigen computer naar iets dat anderen kunnen bekijken",
+          items:[
+            "Mijn gemaakte pagina <b>online</b> zetten, zodat anderen hem kunnen openen.",
+            "Iemand anders de pagina laten <b>uitproberen</b> en verbeteren met die feedback.",
+            "Laten zien wat ik heb gemaakt."
+          ],
+          note: PREVIEW_NOTE
+        }
+      }
+    ]
+  },
+
+  /* ============================= NIVEAU 2 ============================= */
+  2: {
+    short: "Een beetje ervaring",
+    persona: "je hebt weleens met AI gewerkt, maar de vaktermen zeggen je nog niet zoveel. Uitleg in gewone taal; termen worden meteen uitgelegd.",
+    lead: "De rode draad: de AI doet het hoe, jij bewaakt het wat. Hier vind je alle onderwerpen van dag 1 (goed beginnen) en dag 2 (je app een geheugen geven), zonder dat je vakjargon hoeft te kennen.",
+    days: [
+      {
+        id: "dag1", num: "1", title: "Lesstof dag 1",
+        intro: "Begrijpen hoe bouwen met AI werkt en een vangnet opzetten.",
+        callout: "<b>Rode draad:</b> de AI doet het <b>hoe</b>, jij bewaakt het <b>wat</b>. Kies bewust hoeveel je uit handen geeft, en zorg dat je altijd terug kunt.",
+        cards: [
+          { icon:"🪜", title:"Vier manieren om met AI te bouwen", html:"<p>Van simpel naar krachtig:</p><ul><li>Iets vragen in een chat en het antwoord downloaden.</li><li>Kant-en-klare bouw-websites (Replit, Lovable, Bolt) die alles voor je regelen.</li><li>Slimme assistenten op je eigen computer (Claude Desktop, Codex) met een eigen map en geheugen — de meeste controle.</li></ul>" },
+          { icon:"⚖️", title:"Wanneer wel en niet", html:"<p><b>Wel:</b> een testversie, een demo, een kleine app voor jezelf.</p><p><b>Niet:</b> grote officiële systemen, geldzaken, of privacygevoelige gegevens zonder goede bescherming.</p>" },
+          { icon:"🍽️", title:"De restaurant-vergelijking", html:"<ul><li>De <b>keuken</b> = waar het werk en de gegevens zitten (heet de “backend”).</li><li>De <b>eetzaal</b> = wat je op je scherm ziet (de “frontend”).</li><li>De <b>obers</b> = brengen berichten heen en weer (heten “API's”).</li></ul>" },
+          { icon:"🤖", title:"Wat is een “agent”?", html:"<p>Meer dan een slim chatprogramma. Een agent kan ook zélf stappen zetten: dingen opzoeken, bestanden lezen, en net zo lang doorwerken tot de klus af is.</p>" },
+          { icon:"🧠", title:"De AI een geheugen geven", html:"<p>In een apart bestand (<code>CLAUDE.md</code>) schrijf je vaste afspraken die de AI élke keer meeleest.</p><p>Let op: spreek jezelf niet tegen in die afspraken, want dan raakt de AI in de war.</p>" },
+          { icon:"💠", title:"Welk AI-model kies je?", html:"<p>Zwaardere (duurdere) modellen voor nadenkwerk en plannen; lichtere (goedkopere) voor eenvoudig uitvoerend werk.</p><p>Een “model” is het onderliggende AI-brein dat de tekst maakt.</p>" },
+          { icon:"📄", title:"Eerst een plan op papier", tag:"grootste winst", html:"<p>De AI interviewt jóú met vragen — één tegelijk — tot helder is wát je wilt bouwen en voor wie. Dat korte plan (een <code>STRATEGY.md</code>) is daarna je houvast.</p>" },
+          { icon:"🗺️", title:"Zelf goedkeuren of laten gaan", html:"<p>Je kunt de AI eerst een plan laten maken en dat goedkeuren, of hem zelfstandig laten werken.</p><p>⚠️ Zet “alles automatisch goedkeuren” nooit aan bij belangrijk werk.</p>" },
+          { icon:"🛟", title:"Een vangnet dat automatisch bewaart", html:"<p>Er is een systeem (Git &amp; GitHub) dat automatisch alle versies van je werk bewaart. Sloopt de AI iets, dan draai je terug naar een eerdere versie.</p><p>Geheime gegevens houd je apart, buiten dit systeem.</p>" },
+          { icon:"🔒", title:"Let op je gegevens (CLOUD Act)", html:"<p>Gratis AI leert vaak van wat je intypt. Amerikaanse bedrijven kunnen bovendien verplicht worden gegevens af te geven — ook als die in Europa staan.</p><p>Bescherm je door gevoelige informatie weg te laten of onherkenbaar te maken.</p>" },
+          { icon:"📗", title:"Je eigen kennis toegankelijk maken", html:"<p>Bedrijfskennis (zoals handleidingen of afspraken) sla je op als losse tekstbestanden, zodat de AI ze kan meelezen. Zo raakt kennis niet versnipperd.</p>" },
+          { icon:"🏛️", title:"Regels & verantwoordelijkheid", html:"<p>Zelfgebouwde tools zijn handig, maar zonder afspraken riskant: wie beheert het, waar staat de data?</p><p>Er is ook wetgeving (de AI Act) die onder meer eist dat je vertelt wanneer iets door AI is gemaakt.</p>" }
+        ]
+      },
+      {
+        id: "dag2", num: "2", title: "Lesstof dag 2 — De achterkant",
+        intro: "Je app een geheugen geven: van een pagina die alles vergeet naar een veilige app met opslag en inloggen.",
+        callout: "<b>Rode draad:</b> je hoeft de techniek niet zelf te bouwen, maar je moet wél begrijpen wat er gebeurt — want met “advanced” krijg je ook <b>verantwoordelijkheid</b> over gegevens en veiligheid.",
+        cards: [
+          { icon:"📖", title:"Het gastenboek, stap voor stap", tag:"rode draad", html:"<p>Eén app, telkens een stukje volwassener:</p><ul><li>Een simpele pagina — ververs 'm en alles is weg.</li><li>Opslag erachter, zodat berichten bewaard blijven.</li><li>Die opslag naar internet verhuizen.</li><li>Inloggen en rechten toevoegen, plus een veiligheidscheck.</li></ul>" },
+          { icon:"💾", title:"Waarom je opslag nodig hebt", html:"<p>Een gewone pagina vergeet alles zodra je 'm ververst. Een <b>database</b> is een digitaal opslagsysteem dat gegevens bewaart.</p><p>Dat “onthouden en bewaren” heet <b>data persistency</b>.</p>" },
+          { icon:"🗄️", title:"Soorten opslag", html:"<p>De meest gebruikte soort werkt met <b>tabellen</b>, net als in Excel: kolommen en rijen.</p><p>Er bestaan ook speciale soorten voor foto's, voor snelheid, voor netwerken (zoals vrienden-van-vrienden) en voor AI.</p>" },
+          { icon:"🧭", title:"Zoeken op betekenis", html:"<p>AI kan zoeken op <b>betekenis</b> in plaats van op exacte woorden. Zoek je “speelgoed voor een avontuurlijk kind”, dan vindt hij ook een skelter.</p><p>Handig, maar meestal heb je dit niet nodig.</p>" },
+          { icon:"☁️", title:"Van je laptop naar de cloud", html:"<p>Eerst stond de opslag op je eigen computer. Valt die uit, dan is alles weg, en anderen kunnen er niet bij.</p><p>Daarom verhuis je naar de cloud, waar het altijd beschikbaar is. Wij gebruikten <b>Supabase</b>, dat dit (gratis) voor je regelt.</p>" },
+          { icon:"🔌", title:"Hoe programma's samenwerken", html:"<p>Een <b>API</b> is een soort stopcontact waarmee programma's met elkaar praten.</p><p>Een <b>MCP</b> is zo'n koppeling speciaal gemaakt voor AI, zodat de AI zelf bij een dienst (zoals je opslag) kan.</p>" },
+          { icon:"🐛", title:"Wat als er iets stukgaat?", html:"<p>Fouten horen erbij. De aanpak: zorg dat je de fout kunt hérhalen, knip het probleem op tot je de bron vindt, en laat de AI het oplossen.</p><p>Belangrijkste tip: lees de foutmelding — daar staat vaak al wat er mis is.</p>" },
+          { icon:"🔑", title:"Inloggen en rechten", html:"<p>Mensen laten inloggen bouw je niet zelf — gebruik een kant-en-klare, beproefde dienst.</p><p>En regel dat iedereen alleen zijn eigen gegevens ziet.</p>" },
+          { icon:"🔒", title:"Veilig bouwen (6 vuistregels)", tag:"belangrijk", html:"<p>AI-code bevat vaak fouten die gevaarlijk zijn. De zes regels, kort:</p><ul><li>Geheime gegevens nooit in je code.</li><li>Vertrouw niks wat een gebruiker intypt.</li><li>Ingelogd zijn ≠ alles mogen.</li><li>Alles via een beveiligde verbinding (HTTPS).</li><li>Gebruik geen software met bekende lekken.</li><li>Bescherm en beperk je sleutels.</li></ul>" },
+          { icon:"🧘", title:"De juiste houding", html:"<ul><li>Deel het doel, niet de taak.</li><li>Vertrouw niks zomaar — kijk output na.</li><li>Eén ding tegelijk: bouwen, testen, bewaren.</li><li>Houd het simpel.</li></ul>" }
+        ]
+      },
+      {
+        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
+        intro: "Een demo mag rammelen, een echte app niet — de laatste stappen naar “live”.",
+        preview: {
+          badge:"3", cls:"d3", title:"Dag 3 — Online zetten",
+          sub:"Van een werkende demo naar een app die anderen kunnen gebruiken",
+          items:[
+            "De app <b>online zetten</b> zodat anderen hem kunnen bekijken.",
+            "De app laten <b>uittesten</b> door iemand anders en verbeteren.",
+            "Laten zien wat je hebt gebouwd, in een korte presentatie."
+          ],
+          note: PREVIEW_NOTE
+        }
+      }
+    ]
+  },
+
+  /* ============================= NIVEAU 3 ============================= */
+  3: {
+    short: "Leidinggevende",
+    persona: "voor een leidinggevende die AI gebruikt en wil begrijpen wat deze training oplevert — wat kan mijn medewerker straks, en wat betekent het voor het team? Gericht op waarde en risico's, in gewone taal.",
+    lead: "Deze samenvatting is geschreven op de vraag “wat levert deze training op?”. Per onderwerp lees je wat je medewerker nu kan, waarom het waarde heeft, en welke risico's we bewust bewaken.",
+    days: [
+      {
+        id: "dag1", num: "1", title: "Dag 1 — Fundament & governance",
+        intro: "Wat kan de medewerker nu, en hoe houden we het beheersbaar?",
+        callout: "<b>Kernboodschap:</b> de medewerker leert niet “knoppen”, maar een <b>werkwijze</b> — scherp afbakenen wát je bouwt, de regie houden, en risico's vooraf inperken.",
+        cards: [
+          { icon:"🎯", title:"Wat het oplevert", html:"<p>De medewerker kan nu zelf werkende software-prototypes maken zónder programmeur. Een idee wordt binnen een dag een klikbare demo.</p><p>Handig voor interne hulpmiddelen, proof-of-concepts en het snel testen van ideeën.</p>" },
+          { icon:"⚖️", title:"Waar wel en niet inzetten", html:"<p>Ideaal voor demo's, interne tools en het valideren van ideeën. Bewust <b>niet</b> voor bedrijfskritische systemen, financiële processen of gevoelige data zonder extra waarborgen.</p><p>Die grens leren bewaken is onderdeel van de training.</p>" },
+          { icon:"📄", title:"Eerst denken, dan bouwen", tag:"grootste winst", html:"<p>We leren eerst scherp krijgen wélk probleem we oplossen — in een kort strategiedocument — vóórdat er iets gebouwd wordt.</p><p>Dat voorkomt weggegooid werk en houdt de inspanning gericht op waarde.</p>" },
+          { icon:"🧭", title:"Gecontroleerde inzet", html:"<p>De medewerker houdt de regie: de AI stelt eerst een plan voor, dat wordt goedgekeurd voordat er iets gebeurt.</p><p>Geen ongecontroleerde automatisering op belangrijke gegevens.</p>" },
+          { icon:"🛟", title:"Ingebouwd vangnet", html:"<p>Alle wijzigingen worden automatisch bewaard, zodat werk nooit onherstelbaar verloren gaat. Basishygiëne die we standaard aanleren.</p>" },
+          { icon:"🔒", title:"Data & de CLOUD Act", html:"<p>Aandacht voor wáár gegevens staan en wie erbij kan. Gratis AI-diensten leren vaak van ingevoerde data; Amerikaanse aanbieders vallen onder de CLOUD Act (ook bij een EU-datacenter).</p><p>We leren hoe je gevoelige informatie beschermt.</p>" },
+          { icon:"🏛️", title:"Shadow IT & de AI Act", html:"<p>Zelfgebouwde tools zijn krachtig, maar vragen om afspraken: wie beheert het, waar staat de data, en voldoen we aan de AI Act (o.a. het verplicht melden van AI-content)?</p><p>Een belangrijk aandachtspunt voor het team.</p>" },
+          { icon:"💰", title:"Kosten in de hand", html:"<p>Bewuste keuze van AI-modellen (zwaar waar nodig, licht waar het kan) en aandacht voor gebruikslimieten houden de kosten beheersbaar.</p>" }
+        ]
+      },
+      {
+        id: "dag2", num: "2", title: "Dag 2 — Van prototype naar bruikbaar",
+        intro: "Hoe wordt een wegwerp-demo iets waar je op kunt vertrouwen?",
+        callout: "<b>Kernboodschap:</b> juist híer zit de meerwaarde van “advanced”. De medewerker leert niet alleen bouwen, maar ook <b>data en veiligheid</b> serieus nemen — precies waar veel AI-projecten misgaan.",
+        cards: [
+          { icon:"🧱", title:"Van prototype naar toepassing", html:"<p>Dag 2 maakt van een wegwerp-demo iets bruikbaars: de app onthoudt gegevens, mensen kunnen inloggen, en er is structureel aandacht voor beveiliging.</p>" },
+          { icon:"💾", title:"Waarom gegevens moeten blijven", html:"<p>Een demo “vergeet” alles. Voor echt gebruik heb je opslag nodig die gegevens betrouwbaar bewaart (een database).</p><p>De medewerker begrijpt nu het verschil, en wanneer je wat nodig hebt.</p>" },
+          { icon:"☁️", title:"Betrouwbaar & altijd beschikbaar", html:"<p>De gegevens verhuizen van één laptop naar een professionele clouddienst (Supabase), zodat het niet afhangt van één computer.</p><p>Er bestaan gratis instapopties; bij teamgebruik regel je dit bij voorkeur centraal.</p>" },
+          { icon:"🔑", title:"Toegang & rechten", html:"<p>Mensen loggen in via beproefde diensten — geen zelfgebouwde wachtwoorden — en iedereen ziet alleen zijn eigen gegevens.</p><p>Cruciaal voor privacy en vertrouwen.</p>" },
+          { icon:"🔒", title:"Veiligheid is kernstof", tag:"eye-opener", html:"<p>Onderzoek: AI-code bevat in circa <b>45%</b> van de gevallen een bekende kwetsbaarheid, en <b>1 op de 5</b> organisaties op zulke platforms stelt zich onbedoeld bloot.</p><p>Daarom leren we zes vaste veiligheidsregels én een ingebouwde beveiligingscontrole toepassen — dít is de meerwaarde van “advanced”.</p>" },
+          { icon:"🧘", title:"Verantwoorde werkhouding", html:"<p>Kleine, controleerbare stappen; niets blind vertrouwen; en de medewerker begrijpt wát er onder de motorkap gebeurt in plaats van het blind aan AI over te laten.</p>" }
+        ]
+      },
+      {
+        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
+        intro: "De laatste stap: van werkende app naar iets dat het team kan gebruiken en beoordelen.",
+        preview: {
+          badge:"3", cls:"d3", title:"Dag 3 — Livegang & overdracht",
+          sub:"Van werkende app naar gebruik, feedback en presentatie",
+          items:[
+            "De app <b>live zetten</b>; ook aandacht voor de eigen omgeving (bijv. GitHub Enterprise, Google Cloud).",
+            "Een <b>gebruikerstest</b>: laat een collega de app proberen en verbeter op basis van feedback.",
+            "Een korte <b>demo/pitch</b> van het resultaat — handig voor kennisdeling in het team."
+          ],
+          note: PREVIEW_NOTE
+        }
+      }
+    ]
+  },
+
+  /* ============================= NIVEAU 4 ============================= */
+  4: {
+    short: "AI-liefhebber",
+    persona: "geïnteresseerd in AI en werkt er veel mee voor studie en privé. De volledige inhoud, met vaktermen die kort worden toegelicht.",
+    lead: "Klein beginnen, scherp afbakenen, en de AI het hoe laten doen terwijl jij het wat bewaakt. Deze samenvatting bundelt alle onderwerpen van dag 1 (strategie & vangnet) en dag 2 (database, auth & security), en blikt vooruit op dag 3.",
+    days: [
+      {
+        id: "dag1", num: "1", title: "Lesstof dag 1",
+        intro: "Begrijpen hoe bouwen met AI werkt, je eigen use-case scherp krijgen, en een vangnet opzetten.",
+        callout: "<b>Rode draad van de dag:</b> de AI doet het <b>hoe</b>, jij bewaakt het <b>wat</b>. Kies bewust je niveau, scherp je case aan vóór je bouwt, en zet een vangnet op zodat je altijd terug kunt.",
+        cards: [
+          { icon:"🪜", title:"De vier niveaus van bouwen met AI", html:"<p>Kies je niveau bewust — oplopend in controle én drempel:</p><ul><li><b>Chatten met canvas/artefact</b> — één bestand vragen en downloaden. Laagste drempel.</li><li><b>AI app-builders</b> — Replit, Lovable, Bolt: backend, frontend én deployment geregeld.</li><li><b>Coding-harnassen / agents</b> — Claude Desktop, Claude Code, Codex: eigen map, geheugen, versiebeheer. Meeste controle.</li></ul>" },
+          { icon:"⚖️", title:"Wanneer wel & niet vibecoden", html:"<p><b>Wel:</b> MVP, proof-of-concept, demo, kleine interne/privé-app.</p><p><b>Niet:</b> grootschalige productie, financiële transacties, privacygevoelige data zonder afscherming.</p><p>Google onderscheidt <em>vibecoding</em> (snelle instap, hoge foutkosten) van <em>agentic engineering</em> (AI versterkt een ervaren developer).</p>" },
+          { icon:"🍽️", title:"De restaurant-metafoor", html:"<ul><li><b>Backend</b> = de keuken (werk &amp; data)</li><li><b>Frontend</b> = de eetzaal (wat je ziet)</li><li><b>API's</b> = de obers (berichten heen en weer)</li></ul><p>App-builders regelen deze drie plus <b>deployment</b> (lokaal → live in de cloud, bv. Vercel of Netlify).</p>" },
+          { icon:"🤖", title:"Wat is een agent?", html:"<p>Meer dan een model — de combinatie van:</p><ul><li><b>Model</b> — het brein (de LLM)</li><li><b>Instructies</b> — de gedragsregels</li><li><b>Tools</b> — zoeken, bestanden lezen, API's</li><li><b>Loop</b> — herhaald redeneren &amp; handelen</li></ul><p>De loop verklaart waarom agents nu 100+ stappen doorlopen — dankzij betere harnassen (<em>loop-engineering</em>) en krachtiger modellen.</p>" },
+          { icon:"🧠", title:"Geheugen: CLAUDE.md & memory", html:"<p>Een <code>CLAUDE.md</code> geeft je AI geheugen: basisinstructies die elke sessie meegelezen worden.</p><p>Let op tegenstrijdige regels — die geven interne conflicten en juist <b>méér</b> toestemmingsvragen, vooral in auto-mode.</p>" },
+          { icon:"💠", title:"Modelkeuze & kosten", html:"<p>Vuistregel: <b>zware modellen</b> (Opus, Fable) voor strategie &amp; architectuur; <b>goedkopere</b> (Sonnet) voor uitvoerend werk.</p><p>“Thinking”-modus hoeft niet aan voor simpele taken. Een <b>LLM</b> is het model dat tekst voorspelt/genereert.</p>" },
+          { icon:"📄", title:"Het strategiedocument (STRATEGY.md)", tag:"grootste winst van de dag", span2:true, html:"<p>Krijg <b>wat</b> je bouwt scherp vóór je begint. De AI <b>interviewt jóú</b> (één vraag tegelijk, met tegendruk) tot er een kort <code>STRATEGY.md</code>-ankerdocument ligt — bewust <b>functioneel</b>, zonder technische specs.</p><p><b>Structuur</b> (naar Rumelts <em>Good Strategy Bad Strategy</em>): Doelprobleem · Onze aanpak · Voor wie (JTBD) · Sporen (2–4 werkdomeinen), plus optioneel <em>Niet aan werken</em> en <em>Positionering</em>.</p>" },
+          { icon:"🗺️", title:"Plan mode vs. auto mode", html:"<p>Drie toestemmingsniveaus: <b>handmatig</b> → <b>tussenmodus</b> → <b>auto mode</b>.</p><p><b>Plan mode:</b> laat de AI eerst een bouwplan maken, itereer erop, voer het pas daarna uit — stap voor stap, kleine plannen.</p><p>⚠️ <b>“Dangerously skip permissions” (YOLO-modus)</b> nooit gebruiken op belangrijke/productiedata.</p>" },
+          { icon:"🛟", title:"Het vangnet: Git & GitHub", html:"<p>Versiebeheer is je verzekering: sloopt de AI iets, dan draai je terug.</p><ul><li><b>Git</b> = onderliggende techniek; <b>GitHub</b> = schil eromheen.</li><li>Secrets in <code>.env.local</code> + <code>.gitignore</code> — nóóit in de repo.</li></ul>" },
+          { icon:"🔐", title:"Dataveiligheid & de CLOUD Act", html:"<p>Gratis cloud-AI traint vaak op je data; betaald belooft dat niet.</p><p>De <b>CLOUD Act</b>: een VS-bedrijf kan gedwongen worden data af te staan, óók vanuit een EU-datacenter. Mitigaties: <b>anonimiseren</b>, lokaal filteren, of <b>lokaal draaiende modellen</b> (bv. Mistral).</p>" },
+          { icon:"📗", title:"Second brain & lokale kennis", html:"<p>Bedrijfskennis (HR, legal, onboarding) als losse <b>Markdown</b>-bestanden toegankelijk maken voor agents, zodat kennis niet versplintert.</p><p>Lokaal: alles als <code>.md</code>, gesynct buiten de VS, bewerkt in <b>Obsidian</b>, doorzocht door bv. Claude Desktop.</p>" },
+          { icon:"🏛️", title:"Shadow IT, Shadow AI & de AI Act", html:"<p>Zelfgebouwde oplossingen buiten IT om zijn krachtig, maar zonder borging riskant (wie beheert het, waar staat de data?).</p><p>De <b>AI Act</b> deelt AI in naar risico en stelt transparantie-eisen — waaronder het <b>markeren van AI-content</b> (art. 50; meldplicht vanaf 2 aug. 2026).</p>" },
+          { icon:"✨", title:"Handige tools & tips", html:"<ul><li><b>Whisper / Wispr Flow</b> — spraak-naar-tekst.</li><li><b>View</b> — visueel dashboard van wat Claude deed.</li><li><b>Stijlgids uit mood images</b> — Claude destilleert een stijldocument.</li><li><b>Let op je limieten</b> — 5-uurs reset + weeklimieten.</li></ul>" }
+        ]
+      },
+      {
+        id: "dag2", num: "2", title: "Lesstof dag 2 — De backend",
+        intro: "Je app een geheugen geven: van een pagina die alles vergeet, via een lokale database, naar een cloud-database met logins en een security-check.",
+        callout: "<b>Rode draad van de dag:</b> je hoeft de techniek niet zelf te bouwen, maar je moet wél begrijpen wat er onder de motorkap gebeurt — met “advanced” krijg je ook <b>verantwoordelijkheid</b> over data en veiligheid.",
+        cards: [
+          { icon:"📖", title:"Het gastenboek-project", tag:"rode-draad-opdracht", span2:true, html:"<p>Eén app, stap voor stap volwassener gemaakt:</p><ul><li><b>1. Statisch gastenboek</b> — één HTML-pagina; ververs de pagina en alles is weg. Zo voel je waarom je een database nodig hebt.</li><li><b>2. Lokale database</b> — SQLite (één bestandje) erachter; berichten overleven een refresh én een herstart. Vanaf nu draait de app via <code>localhost</code>, niet meer via dubbelklikken.</li><li><b>3. Naar de cloud</b> — verhuizen naar <b>Supabase</b> via de Supabase-MCP, mét Row Level Security aan.</li><li><b>4. Logins &amp; rechten</b> — Supabase Auth toevoegen en rechten tot op rij-niveau, afgesloten met een security-check.</li></ul>" },
+          { icon:"💾", title:"Data persistency", html:"<p>Een frontend onthoudt niks: elke refresh is een schone lei. Het blijvend opslaan en beheren van data heet <b>data persistency</b> — zonder dat geen serieuze webapp.</p><p><b>Backend ≠ database:</b> de backend is de hele achterkant (logica, routing, API-keys); de database is dáárbinnen het stuk dat data opslaat, beheert en beveiligt.</p>" },
+          { icon:"🗄️", title:"De soorten databases", html:"<ul><li><b>Relationeel (SQL)</b> — tabellen met rijen &amp; kolommen, gekoppeld via ID's. Motoren: SQLite, PocketBase, powerhouse <b>Postgres</b>.</li><li><b>Document</b> (MongoDB) · <b>Key-value</b> (Redis, caching) · <b>Graph</b> (netwerken) · <b>Time series</b> (metingen over tijd) · <b>Vector</b> (AI).</li></ul><p>Postgres is zo'n allrounder dat hij ook documenten, caching én vectoren aankan.</p>" },
+          { icon:"🧭", title:"Vector-databases & embeddings", html:"<p>Een <b>embedding</b> is een semantische vingerafdruk: een document of foto wordt een vector in een betekenis-ruimte, zodat je op <em>betekenis</em> kunt zoeken in plaats van exact op tekst.</p><p><b>Nuance:</b> meestal heb je géén vector-database nodig. Past je data in het context window, zet het dan gewoon als markdown in je repository. Pas bij echt grote data en schaal wordt RAG/vector interessant.</p>" },
+          { icon:"🔢", title:"Tokens, context windows & RAG", html:"<p>Een model hakt tekst in <b>tokens</b> en voorspelt steeds het volgende — daarom is een LLM niet deterministisch. Loopt het <b>context window</b> vol, dan “vergeet” het model je instructies en daalt de kwaliteit.</p><p><b>RAG</b> (Retrieval Augmented Generation) is de methodiek om ontbrekende context erbij te halen — uit een database, van internet of uit markdown-bestanden. Een aanpak, niet per se een soort database.</p>" },
+          { icon:"☁️", title:"Van localhost naar Backend-as-a-Service", html:"<p><code>localhost</code> = je eigen computer: valt je laptop uit, dan is je database weg. Zelf een server beheren (updates, back-ups, uptime) is een vak apart.</p><p><b>BaaS</b> neemt dat uit handen. Wij gebruikten <b>Supabase</b>: open-source alternatief voor Firebase, gebouwd op Postgres, met gratis tier, Table Editor en eigen MCP. Let bij Firebase op <b>vendor lock-in</b>.</p>" },
+          { icon:"🔌", title:"API vs. MCP vs. webhook", html:"<ul><li><b>API</b> — de schil om een backend waarmee systemen praten (CRUD via HTTP).</li><li><b>MCP</b> (Model Context Protocol) — een laagje daaromheen zodat een LLM die API's makkelijk gebruikt: “een API voor je AI”. Bedacht door Anthropic, inmiddels brede standaard.</li><li><b>Webhook</b> — wacht op een trigger (“er wordt aangebeld → actie”); een MCP is een doorlopende verbinding.</li></ul>" },
+          { icon:"🐛", title:"Debuggen: reproduceren → isoleren → fixen", html:"<p>De belangrijkste vaardigheid: <b>lezen</b> — de foutmelding bevat meestal al de oplossing. Vraag eerst om begrip, dan pas om een fix.</p><ul><li><b>Reproduceren</b> — roep de fout op commando op.</li><li><b>Isoleren</b> — hak het probleem in stukken.</li><li><b>Fixen</b> — met context (screenshot, verse agent); bij terugkerende bugs: grondige revisie met een slimmer model.</li></ul><p>Debug-superkracht: de <b>Chrome DevTools-MCP</b> geeft je AI directe ogen op console-fouten en netwerkverkeer.</p>" },
+          { icon:"🔒", title:"Veilig vibecoden: de zes basisregels", tag:"zet in je CLAUDE.md", span2:true, html:"<p>AI-code introduceert in ±45% van de gevallen een bekende kwetsbaarheid (Veracode); 1 op 5 organisaties op vibe-coding-platforms stelt zich onbedoeld bloot (Wiz). Daarom:</p><ul><li><b>Secrets nooit in je code</b> — in een <code>.env</code> (met <code>.gitignore</code>); wat je commit blijft voor altijd in je Git-history.</li><li><b>Vertrouw geen gebruikersinvoer</b> — sanitize tegen SQL-injection, XSS en prompt injection.</li><li><b>Authenticatie ≠ autorisatie</b> — ingelogd zijn is geen toestemming. Regel <b>RBAC</b> en <b>RLS</b>: de database dwingt af, niet het scherm. Dít is waar de meeste vibe-coded apps lekken.</li><li><b>HTTPS overal</b> — Vercel, Netlify, Railway en Supabase regelen dit al voor je.</li><li><b>Dependencies</b> — versies pinnen tegen supply chain attacks, periodiek op kwetsbaarheden checken.</li><li><b>API-keys</b> — scopes (need-to-know), houdbaarheidsdatum en spending limits; productie-keys nooit lokaal.</li></ul><p>Controle achteraf: het ingebouwde <code>/security-review</code>-commando, plus de twee security-prompts uit de companion app (denk als reviewer én als aanvaller).</p>" },
+          { icon:"🧘", title:"De vibecoding-mindset", html:"<ul><li><b>Deel het doel, niet de taak</b> — het “hoe” is voor de AI.</li><li><b>Vertrouw niks by default</b> — kijk output ná, ook je eigen instructies.</li><li><b>Eén feature per sessie</b> — bouwen, testen, committen, dan pas door.</li><li><b>Geef het terug aan het model</b> — “doe het zelf”.</li><li><b>KISS</b> — alles wat niet nodig is, haal je weg.</li></ul>" },
+          { icon:"✨", title:"Handige tips & tools", html:"<ul><li><b><code>/security-review</code></b> — vond bij deelnemers echte risico's.</li><li><b><code>/loop</code> &amp; <code>claude --resume</code></b> — doorwerken zodra je tokenlimiet reset.</li><li><b>Blur gevoelige screenshots</b> — ID's en tokens onleesbaar maken.</li><li><b>OCR</b> — scan → tekst is veel goedkoper in tokens dan plaatjes interpreteren.</li><li><b>GEO naast SEO</b> — je data zó aanbieden dat AI 'm makkelijk vindt.</li></ul>" }
+        ]
+      },
+      {
+        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
+        intro: "Kernlijn: een demo mag rammelen, productie niet. De laatste vangnetten, en dan écht live.",
+        preview: {
+          badge:"3", cls:"d3", title:"Dag 3 — Livegang",
+          sub:"Van werkende demo naar een productie-waardige app",
+          items:[
+            "<b>Livegang / deployment</b> — de gastenboek-app live zetten; hosting-opties zoals Netlify en GitHub Pages.",
+            "<b>Je eigen omgeving</b> — voor wie dat heeft: GitHub Enterprise, Google Cloud.",
+            "<b>UX-test</b> — laat je app aan iemand anders zien en verbeter op basis van de feedback.",
+            "<b>Demo- &amp; pitchronde</b> — afsluiten met wat je hebt gebouwd."
+          ],
+          note: PREVIEW_NOTE
+        }
+      }
+    ]
+  },
+
+  /* ============================= NIVEAU 5 ============================= */
+  5: {
+    short: "Vibe coder",
+    persona: "voor developers die dagelijks vibe coden. Kort en technisch, met commando's, tools en de scherpe randjes — geen uitleg van de basics.",
+    lead: "Compacte, technische recap van dag 1 & 2. Commando's, tool-namen, RLS-gotchas en de prompts waar het om draaide. Basics worden overgeslagen.",
+    days: [
+      {
+        id: "dag1", num: "1", title: "Dag 1 — Harness, strategie & vangnet",
+        callout: "<b>TL;DR:</b> deel het <b>doel</b>, niet de taak. Anker in <code>STRATEGY.md</code>, werk in plan mode, commit vroeg. AI doet het hoe, jij reviewt.",
+        cards: [
+          { icon:"🪜", title:"Harness-tiers", html:"<p>Canvas/artifact &lt; app-builders (Replit/Lovable/Bolt) &lt; agentic harnesses (Claude Code/Codex/Claude Desktop).</p><p>Laatste tier = eigen filesystem, memory, git. <b>Loop-engineering</b> + sterkere modellen = 100+ stap agent runs.</p>" },
+          { icon:"🧠", title:"CLAUDE.md / AGENTS.md", html:"<p>Persistente system-prompt per repo, elke sessie meegelezen. Houd 'm kort en imperatief.</p><p>Tegenstrijdige regels → interne conflicten → méér permission-prompts in auto-mode. Vermijden.</p>" },
+          { icon:"📄", title:"STRATEGY.md", tag:"grootste winst", html:"<p>AI interviewt jou (1 vraag tegelijk, met tegendruk) → functioneel ankerdoc à la Rumelt: <em>probleem / aanpak / JTBD / sporen</em>. Bewust géén tech-specs.</p>" },
+          { icon:"🗺️", title:"Permission modes", html:"<p>manual → tussenmodus → auto. Plan mode voor multi-file changes: laat 'm eerst het plan pitchen.</p><p>Nooit <code>--dangerously-skip-permissions</code> op prod/belangrijke data.</p>" },
+          { icon:"💠", title:"Model routing", html:"<p>Opus/Fable voor architectuur &amp; diepe debugging; Sonnet voor uitvoerend werk. Thinking uit voor triviale taken.</p><p>Let op 5u-reset + weeklimieten.</p>" },
+          { icon:"🛟", title:"Git als vangnet", html:"<p>Commit vroeg/vaak, één feature per sessie. Secrets in <code>.env.local</code>, <code>.gitignore</code> scherp — git-history is forever.</p>" },
+          { icon:"🔐", title:"CLOUD Act / privacy", html:"<p>Free tiers trainen vaak op input; US-vendors vallen onder CLOUD Act, óók bij EU-region.</p><p>Mitigatie: anonimiseren, lokaal filteren, local models (Mistral). Second brain als <code>.md</code> buiten de VS gesynct.</p>" },
+          { icon:"🏛️", title:"Governance", html:"<p>Shadow IT/AI = snelheid zonder borging. AI Act: risk-tiering + transparantie, incl. markeren van AI-content (art. 50, meldplicht vanaf 2 aug. 2026).</p>" }
+        ]
+      },
+      {
+        id: "dag2", num: "2", title: "Dag 2 — DB, MCP, auth & security",
+        callout: "<b>TL;DR:</b> gastenboek van static HTML → SQLite → Supabase (RLS aan!) → Auth + row-level policies → <code>/security-review</code>. RLS is waar iedereen lekt.",
+        cards: [
+          { icon:"📖", title:"Gastenboek-track", tag:"rode draad", span2:true, html:"<p>static HTML (geen persistence) → <b>SQLite</b> op <code>localhost</code> (Node-only, geen extra deps, geen experimentele flags) → <b>Supabase</b> via MCP (RLS aan bij aanmaken) → <b>Supabase Auth</b> + row-level policies scoped op <code>auth.uid()</code> → <code>/security-review</code>.</p>" },
+          { icon:"💾", title:"Persistence & backend ≠ db", html:"<p>Frontend = stateless per refresh. Data persistency = de db-laag. Backend = hele achterkant (logic, routing, keys); db = het persistence-stuk + DBMS eromheen.</p>" },
+          { icon:"🗄️", title:"DB-types", html:"<p>Relationeel (SQLite/PocketBase/Postgres), document (Mongo), KV (Redis/cache), graph, time-series, vector.</p><p><b>Postgres</b> = allrounder: relationeel + JSON + caching + <code>pgvector</code>. Vandaar Supabase.</p>" },
+          { icon:"🧭", title:"Vector / RAG", html:"<p>Embeddings = semantische vectoren; similarity search i.p.v. exact match. Indexeren + goede metadata nodig.</p><p><b>YAGNI:</b> past het in de context window → markdown in repo. Vector/RAG pas bij echte schaal. OCR i.p.v. image-tokens waar het kan.</p>" },
+          { icon:"🔢", title:"Tokens / context / RAG", html:"<p>Next-token sampling → non-deterministisch. Context vol → degradatie + dropped instructies (nu tot ~1M tokens).</p><p>RAG = retrieval-methodiek (db, web, <code>.md</code>), niet per se een db-type. Web-search valt eronder.</p>" },
+          { icon:"☁️", title:"BaaS", html:"<p><code>localhost</code> = single point of failure. Supabase (Postgres + auth + storage, gratis tier) i.p.v. zelf server/back-ups/uptime beheren.</p><p>Firebase = makkelijk in GCloud maar vendor lock-in. Org-accounts: let op project-limits/rechten.</p>" },
+          { icon:"🔌", title:"MCP", html:"<p>Model Context Protocol (Anthropic, brede standaard). API = CRUD/HTTP-schil; MCP = LLM-consumeerbare tool-laag eromheen; webhook = event-trigger, MCP = persistente verbinding.</p><p><b>Supabase-MCP:</b> Read-only uit tijdens table-creatie, daarna weer aan. <code>sb_publishable_...</code> mag in de frontend, <code>sb_secret_...</code> nooit. Roteer/disconnect na de sessie.</p>" },
+          { icon:"🐛", title:"Debug-loop", html:"<p>reproduce → isolate → fix. Lees de stacktrace — de fix zit er meestal al in. Terugkerende bug = dieperliggende oorzaak → full revision met Opus, geen pleisters.</p><p><b>Chrome DevTools-MCP:</b> <code>claude mcp add chrome-devtools npx chrome-devtools-mcp@latest</code> → <code>exit</code> → <code>claude --resume</code> → <code>/mcp</code>. (≠ Claude for Chrome-extensie.)</p>" },
+          { icon:"🔒", title:"6 security-regels", tag:"in CLAUDE.md", span2:true, html:"<p>Veracode: ~45% AI-code heeft een known vuln. Wiz: 1/5 orgs op vibe-platforms lekt (client-side auth, hardcoded secrets, open data-access). Zet in je memory-file:</p><ul><li>Secrets in <code>.env</code> + <code>.gitignore</code>; git-history is forever; nooit in de frontend.</li><li>Sanitize input: SQLi / XSS / prompt-injection.</li><li>Authz ≠ authn → RBAC + <b>RLS op elke tabel</b>, DB-enforced per CRUD-op (niet de UI).</li><li>HTTPS overal (Vercel/Netlify/Railway/Supabase regelen 't).</li><li>Pin deps tegen supply-chain; laat known-vulns periodiek checken.</li><li>Scoped keys, expiry, spending limits; prod-keys in prod-env genereren.</li></ul><p>Gotcha: <code>new row violates row-level security policy</code> = RLS aan zonder insert-policy → anon insert+select policy voor een openbaar gastenboek.</p>" },
+          { icon:"🧘", title:"Mindset & rate-limits", html:"<p>Deel doel niet taak. Eén feature/sessie: build→test→commit. Trust nothing by default. KISS.</p><p><code>/loop 5m ...</code> + <code>claude --continue</code>/<code>--resume</code> tegen ratelimits; Routines/scheduled tasks/GH Actions voor detached werk.</p>" }
+        ]
+      },
+      {
+        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
+        intro: "Demo mag rammelen, prod niet. Deploy + verify + ship.",
+        preview: {
+          badge:"3", cls:"d3", title:"Dag 3 — Deploy & ship",
+          sub:"Van localhost naar live",
+          items:[
+            "<b>Deploy</b> — Netlify / GitHub Pages / Vercel; eigen omgeving (GH Enterprise, GCloud). Prod-secrets in host-env, niet lokaal.",
+            "<b>Verify</b> — test als echte (en niet-ingelogde) user; open endpoints, IDOR, missing-token, RLS-coverage.",
+            "<b>UX-test + pitch</b> — feedback loop en demo-ronde."
+          ],
+          note: PREVIEW_NOTE
+        }
+      }
+    ]
+  }
+
+};
+
+/* ------------------------------------------------------------------ *
+ *  Renderer + niveau-schakelaar
+ * ------------------------------------------------------------------ */
+
+const STORAGE_KEY = "vc-samenvatting-niveau";
+let current = 4;
+
+try {
+  const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+  if (saved >= 1 && saved <= 5) current = saved;
+} catch (e) { /* localStorage niet beschikbaar — negeer */ }
+
+function buildButtons() {
+  const wrap = document.getElementById("levelBtns");
+  wrap.innerHTML = "";
+  for (let n = 1; n <= 5; n++) {
+    const L = LEVELS[n];
+    const btn = document.createElement("button");
+    btn.className = "level-btn";
+    btn.type = "button";
+    btn.setAttribute("data-level", n);
+    btn.setAttribute("aria-pressed", n === current ? "true" : "false");
+    btn.innerHTML = '<span class="lv-num">' + n + '</span><span class="lv-label">' + L.short + '</span>';
+    btn.addEventListener("click", function () { setLevel(n); });
+    wrap.appendChild(btn);
+  }
+}
+
+function setLevel(n) {
+  current = n;
+  try { localStorage.setItem(STORAGE_KEY, String(n)); } catch (e) {}
+  document.querySelectorAll(".level-btn").forEach(function (b) {
+    b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-level"), 10) === n ? "true" : "false");
+  });
+  render();
+}
+
+function render() {
+  const L = LEVELS[current];
+
+  document.getElementById("lead").innerHTML = L.lead;
+  document.getElementById("persona").innerHTML =
+    "<b>Niveau " + current + " — " + L.short + ".</b> " + L.persona;
+  document.getElementById("footerNote").innerHTML =
+    "Met AI gegenereerd · dag 1 &amp; 2 van 3 · niveau " + current;
+
+  let html = "";
+  L.days.forEach(function (day) {
+    html += '<div id="' + day.id + '" class="section-head"><h2><span class="num">' +
+      day.num + '</span> ' + day.title + '</h2>' +
+      (day.intro ? '<p>' + day.intro + '</p>' : '') + '</div>';
+
+    if (day.callout) html += '<div class="callout">' + day.callout + '</div>';
+
+    if (day.cards) {
+      html += '<div class="grid">';
+      day.cards.forEach(function (c) {
+        html += '<div class="card' + (c.span2 ? ' span2' : '') + '">' +
+          '<h3><span class="ico">' + c.icon + '</span> ' + c.title +
+          (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') + '</h3>' +
+          c.html + '</div>';
+      });
+      html += '</div>';
+    }
+
+    if (day.preview) {
+      const p = day.preview;
+      html += '<div class="grid"><div class="day-preview span2">' +
+        '<div class="dp-head"><div class="dp-badge ' + (p.cls || '') + '">' + p.badge + '</div>' +
+        '<div><h3>' + p.title + '</h3><p>' + p.sub + '</p></div></div>' +
+        '<div class="dp-body"><ul>' +
+        p.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') +
+        '</ul></div></div></div>';
+      if (p.note) html += '<div class="preview-note">' + p.note + '</div>';
+    }
+  });
+
+  document.getElementById("content").innerHTML = html;
+}
+
+buildButtons();
+render();
+</script>
+
+</body>
+</html>

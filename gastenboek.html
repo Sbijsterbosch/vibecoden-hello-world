@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gastenboek — Johannus</title>
+  <style>
+    :root {
+      /* Johannus huisstijl */
+      --black: #000000;
+      --white: #ffffff;
+      --tan: #E1BB8C;          /* licht goud/champagne — knoppen & badges */
+      --tan-dark: #d3a670;     /* hover */
+      --bronze: #A46932;       /* dieper bronsgoud — koppen op wit */
+      --ink: #1a1a1a;          /* body-tekst */
+      --muted: #6b6b6b;
+      --line: #e4e4e4;
+      /* Fallback-fonts; echte huisstijlfonts worden gebruikt indien aanwezig */
+      --serif: "orpheuspro", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Circular Std", "Circular Std Book", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    /* Zwarte header met wit wordmark-logo */
+    .site-header {
+      background: var(--black);
+      color: var(--white);
+      padding: 22px 24px;
+      text-align: center;
+    }
+
+    .logo {
+      font-family: "Arial Black", "Helvetica Neue", var(--sans);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      font-size: 1.7rem;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 20px 72px;
+    }
+
+    .intro { text-align: center; margin-bottom: 44px; }
+
+    .intro h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      color: var(--bronze);
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Formulier-kaart */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px;
+      box-shadow: 0 12px 30px -18px rgba(0,0,0,0.35);
+    }
+
+    form { display: flex; flex-direction: column; gap: 20px; }
+
+    label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      background: var(--white);
+      border: 1px solid #cfcfcf;
+      border-radius: 3px;
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 3px rgba(164,105,50,0.18);
+    }
+
+    /* Knop in huisstijl: tan-achtergrond, zwarte tekst, hoofdletters, vet */
+    button {
+      align-self: flex-start;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 3px;
+      background: var(--tan);
+      color: var(--black);
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button:hover { background: var(--tan-dark); }
+    button:active { transform: translateY(1px); }
+
+    /* Berichten */
+    .messages { margin-top: 48px; }
+
+    .messages-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .messages-header h2 {
+      font-family: var(--serif);
+      font-weight: 600;
+      color: var(--bronze);
+      font-size: 1.7rem;
+      margin: 0;
+    }
+
+    .count {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--tan);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+
+    .list { display: flex; flex-direction: column; gap: 16px; }
+
+    .message {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--tan);
+      border-radius: 3px;
+      padding: 18px 20px;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message .meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .message .name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .message .time {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .message .body {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px;
+      border: 1px dashed #cfcfcf;
+      border-radius: 3px;
+    }
+
+    /* Zwarte footer */
+    .site-footer {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+    .site-footer .tan { color: var(--tan); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <p class="logo">Johannus</p>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Gastenboek</h1>
+      <p>Laat een berichtje achter — fijn dat u er bent.</p>
+    </div>
+
+    <div class="card">
+      <form id="guestForm">
+        <div>
+          <label for="name">Naam</label>
+          <input type="text" id="name" name="name" placeholder="Uw naam" maxlength="60" required />
+        </div>
+        <div>
+          <label for="message">Bericht</label>
+          <textarea id="message" name="message" rows="3" placeholder="Schrijf hier uw bericht..." maxlength="500" required></textarea>
+        </div>
+        <button type="submit">Plaatsen</button>
+      </form>
+    </div>
+
+    <section class="messages">
+      <div class="messages-header">
+        <h2>Berichten</h2>
+        <span class="count" id="count">0 berichten</span>
+      </div>
+      <div class="list" id="list">
+        <div class="empty" id="empty">Nog geen berichten. Wees de eerste!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="tan">JOHANNUS</span> &nbsp;·&nbsp; Gastenboek
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    // Rechtstreekse verbinding met Supabase — geen lokale server meer nodig.
+    // De anon-key hieronder is bewust openbaar: RLS-policies in Supabase bepalen
+    // wat lezen/plaatsen met deze key mag (zie supabase-setup.sql).
+    const SUPABASE_URL = "https://cbgztgkzsjdkgazorwzq.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiZ3p0Z2t6c2pka2dhem9yd3pxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwOTk1NjYsImV4cCI6MjA5OTY3NTU2Nn0.ljsn2y9CoeQBRC8G12dVWDT8Xo114qEc-iE3VI4YHgw";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById("guestForm");
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+    const countEl = document.getElementById("count");
+    const button = form.querySelector("button");
+    let count = 0;
+
+    function updateCount() {
+      countEl.textContent = count + (count === 1 ? " bericht" : " berichten");
+    }
+
+    function formatTime(iso) {
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.toLocaleString("nl-NL", {
+        day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    // Bouwt één berichtblok op en zet het bovenaan de lijst.
+    function renderMessage(msg) {
+      if (empty) empty.style.display = "none";
+
+      const el = document.createElement("div");
+      el.className = "message";
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "name";
+      nameEl.textContent = msg.name;
+
+      const timeEl = document.createElement("span");
+      timeEl.className = "time";
+      timeEl.textContent = formatTime(msg.created_at);
+
+      meta.appendChild(nameEl);
+      meta.appendChild(timeEl);
+
+      const body = document.createElement("p");
+      body.className = "body";
+      body.textContent = msg.message;
+
+      el.appendChild(meta);
+      el.appendChild(body);
+
+      // Nieuwste bericht bovenaan
+      list.insertBefore(el, list.firstChild);
+      count++;
+      updateCount();
+    }
+
+    // Bestaande berichten uit Supabase ophalen bij het openen van de pagina.
+    async function loadMessages() {
+      try {
+        const { data, error } = await supabase
+          .from("messages")
+          .select("id, name, message, created_at")
+          .order("created_at", { ascending: true });
+        if (error) throw error;
+        data.forEach(renderMessage);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const message = form.message.value.trim();
+      if (!name || !message) return;
+
+      button.disabled = true;
+      try {
+        const { data, error } = await supabase
+          .from("messages")
+          .insert({ name, message })
+          .select("id, name, message, created_at")
+          .single();
+        if (error) throw error;
+        renderMessage(data);
+        form.reset();
+        form.name.focus();
+      } catch (err) {
+        alert("Het bericht kon niet worden opgeslagen. Controleer je internetverbinding.");
+        console.error(err);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    loadMessages();
+  </script>
+</body>
+</html>
