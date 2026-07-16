@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vibe Coding Advanced — Samenvatting Dag 1 &amp; 2</title>
+<title>Vibe Coding Advanced — Samenvatting Dag 1, 2 &amp; 3</title>
 <style>
   :root {
     --ink: #1a2233;
@@ -290,17 +290,17 @@
       <nav>
         <a href="#dag1">Dag 1</a>
         <a href="#dag2">Dag 2</a>
-        <a href="#vervolg">Dag 3</a>
+        <a href="#dag3">Dag 3</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <p class="eyebrow">Cursussamenvatting</p>
-    <h1>Dag 1 &amp; 2 — Van prototype naar live applicatie</h1>
+    <h1>Dag 1, 2 &amp; 3 — Van prototype naar live applicatie</h1>
     <p class="lead" id="lead"></p>
     <div class="meta-row">
-      <span class="pill">📅 <b>14–15 juli 2026</b></span>
+      <span class="pill">📅 <b>14–16 juli 2026</b></span>
       <span class="pill">🎯 Niveau <b>gevorderd</b></span>
       <span class="pill">🛠️ Tools: <b>Claude Desktop &amp; Codex</b></span>
       <span class="pill">📚 <b>3-daagse</b> training</span>
@@ -328,8 +328,6 @@
  *  geformuleerd — van "nooit van AI gehoord" tot "doorgewinterde
  *  vibe coder". De schakelaar hierboven wisselt tussen deze versies.
  * ------------------------------------------------------------------ */
-
-const PREVIEW_NOTE = "ℹ️ De inhoud van dag 3 is een vooruitblik zoals aangekondigd op dag 2. Zodra de definitieve lesstof beschikbaar is, wordt deze samenvatting bijgewerkt.";
 
 const LEVELS = {
 
@@ -366,18 +364,17 @@ const LEVELS = {
         ]
       },
       {
-        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
-        intro: "Wat ga ik morgen doen?",
-        preview: {
-          badge:"3", cls:"d3", title:"Dag 3 — Online zetten",
-          sub:"Van iets op mijn eigen computer naar iets dat anderen kunnen bekijken",
-          items:[
-            "Mijn gemaakte pagina <b>online</b> zetten, zodat anderen hem kunnen openen.",
-            "Iemand anders de pagina laten <b>uitproberen</b> en verbeteren met die feedback.",
-            "Laten zien wat ik heb gemaakt."
-          ],
-          note: PREVIEW_NOTE
-        }
+        id: "dag3", num: "3", title: "Dag 3 — Online zetten",
+        intro: "Hoe zet ik mijn pagina op internet, zodat anderen hem kunnen gebruiken?",
+        callout: "<b>De kern van de dag:</b> mijn pagina stond alleen op mijn eigen computer. Nu heeft hij een eigen <b>adres (een link)</b> dat ik met iedereen kan delen.",
+        cards: [
+          { icon:"🌐", title:"Wat betekent “online zetten”?", html:"<p>Tot nu toe stond mijn pagina alleen op mijn eigen computer. Online zetten betekent: hem op internet plaatsen, zodat hij een eigen adres (een link) krijgt.</p><p>Iedereen die de link heeft, kan de pagina dan gewoon openen op zijn telefoon of laptop.</p>" },
+          { icon:"🚀", title:"Hoe makkelijk het kan", html:"<p>Ik hoefde alleen een mapje met mijn website naar een website te slepen. Binnen een halve minuut had ik een werkende link.</p><p>Zo makkelijk kan het dus zijn om iets “live” te zetten.</p>" },
+          { icon:"🔗", title:"Een adres dat mensen kunnen onthouden", html:"<p>Zo'n eerste link ziet er nog wat kaal uit. Je kunt ook een eigen naam kopen, zoals <em>mijnapp.nl</em>.</p><p>Achter de schermen is er een soort telefoonboek van internet dat die naam koppelt aan de juiste plek.</p>" },
+          { icon:"🤝", title:"Iemand anders laten proberen", html:"<p>Ik liet iemand anders mijn app gebruiken terwijl ik stil meekeek — niet helpen, alleen kijken.</p><p>Zo zie je precies waar iemand twijfelt of vastloopt. Dat leert je veel meer dan vragen of ze het leuk vinden.</p>" },
+          { icon:"✅", title:"De laatste puntjes op de i", html:"<p>Een app snel “bijna af” maken is makkelijk. Maar die laatste stukjes écht mooi en duidelijk maken kost juist de meeste tijd.</p><p>Daarom: kleine stapjes, steeds even testen en verbeteren.</p>" },
+          { icon:"🎤", title:"Laten zien wat ik heb gemaakt", html:"<p>Aan het eind gaf ik een korte demo: wat heb ik gebouwd, voor wie, en met welke hulpmiddelen.</p><p>Daarmee was de driedaagse afgerond — mijn app staat nu online.</p>" }
+        ]
       }
     ]
   },
@@ -386,7 +383,7 @@ const LEVELS = {
   2: {
     short: "Een beetje ervaring",
     persona: "je hebt weleens met AI gewerkt, maar de vaktermen zeggen je nog niet zoveel. Uitleg in gewone taal; termen worden meteen uitgelegd.",
-    lead: "De rode draad: de AI doet het hoe, jij bewaakt het wat. Hier vind je alle onderwerpen van dag 1 (goed beginnen) en dag 2 (je app een geheugen geven), zonder dat je vakjargon hoeft te kennen.",
+    lead: "De rode draad: de AI doet het hoe, jij bewaakt het wat. Hier vind je alle onderwerpen van dag 1 (goed beginnen), dag 2 (je app een geheugen geven) en dag 3 (je app live zetten), zonder dat je vakjargon hoeft te kennen.",
     days: [
       {
         id: "dag1", num: "1", title: "Lesstof dag 1",
@@ -425,18 +422,21 @@ const LEVELS = {
         ]
       },
       {
-        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
-        intro: "Een demo mag rammelen, een echte app niet — de laatste stappen naar “live”.",
-        preview: {
-          badge:"3", cls:"d3", title:"Dag 3 — Online zetten",
-          sub:"Van een werkende demo naar een app die anderen kunnen gebruiken",
-          items:[
-            "De app <b>online zetten</b> zodat anderen hem kunnen bekijken.",
-            "De app laten <b>uittesten</b> door iemand anders en verbeteren.",
-            "Laten zien wat je hebt gebouwd, in een korte presentatie."
-          ],
-          note: PREVIEW_NOTE
-        }
+        id: "dag3", num: "3", title: "Lesstof dag 3 — Live gaan",
+        intro: "Van een app op je eigen computer naar een app op internet die je kunt delen — en die je daarna verbetert met echte feedback.",
+        callout: "<b>Rode draad:</b> live gaan kan verrassend makkelijk zijn. De echte kunst zit in wat daarna komt: verbeteren op basis van hoe <b>echte gebruikers</b> je app gebruiken.",
+        cards: [
+          { icon:"🌐", title:"Hoe internet ongeveer werkt", html:"<p>Internet is niks anders dan apparaten die met elkaar praten. Elk apparaat (een “host”) heeft een adres (een <b>IP-adres</b>), net als een huisadres.</p><p>“localhost” is een speciaal adres: dat is je eigen computer — daar draaide je app eerst.</p>" },
+          { icon:"☁️", title:"Wat is “deployen”?", html:"<p><b>Deployen</b> betekent: je app live zetten op een computer op internet, zodat anderen erbij kunnen via een link. Die dienst heet <b>hosting</b>.</p><p>Het doel van de dag: je hele app draait in de cloud en je kunt de link delen.</p>" },
+          { icon:"🚀", title:"De makkelijke manier: slepen", html:"<p>Bij de eerste manier sleep je een mapje met je website naar een website (Netlify Drop) en je hebt meteen een link.</p><p>Dit werkt voor “statische” pagina's — gewone pagina's zonder ingewikkelde achterkant.</p>" },
+          { icon:"🐙", title:"Via GitHub", html:"<p>Je code stond al bewaard op GitHub. Met een functie genaamd GitHub Pages zet je dat met bijna één schakelaar live.</p><p>Let op: gratis betekent hier meestal dat je code openbaar (voor iedereen leesbaar) is.</p>" },
+          { icon:"🔗", title:"Een eigen naam & het “telefoonboek”", html:"<p>Een eigen naam als <em>mijnapp.nl</em> koop je bij een verkoper van domeinnamen (een “registrar”).</p><p><b>DNS</b> is het telefoonboek van internet: het koppelt die leesbare naam aan het juiste adres.</p>" },
+          { icon:"🤖", title:"De AI laten publiceren", html:"<p>Je kunt de AI het live zetten zélf laten doen, via een koppeling (de Netlify-koppeling).</p><p>Het mooie: de AI leest zélf de foutmeldingen en lost op wat er misgaat.</p>" },
+          { icon:"🎯", title:"De laatste 20% kost de meeste moeite", html:"<p>Een ruwe versie maakt de AI zo. Maar het écht af en prettig maken — duidelijk, snel, met nette foutmeldingen — kost verreweg de meeste energie.</p><p>Daarom werk je in kleine stapjes en stuur je steeds bij.</p>" },
+          { icon:"🤝", title:"Gebruikerstest: kijken, niet vragen", html:"<p>Laat iemand je app gebruiken terwijl je stil meekijkt. Let op wat mensen <b>doen</b> — waar ze twijfelen of verkeerd klikken — niet alleen op wat ze zeggen.</p><p>Verwerk daarna alleen de feedback die echt bij je bedoeling past.</p>" },
+          { icon:"💬", title:"Een feedbackknop in je app", html:"<p>Bouw een knop in je app waarmee mensen meteen (met een screenshot en wat tekst) feedback kunnen geven.</p><p>Hoe lager de drempel, hoe meer bruikbare feedback je krijgt.</p>" },
+          { icon:"🎤", title:"Demo & veilig afronden", html:"<p>Aan het eind gaf iedereen een korte demo: wat heb je gebouwd, voor wie, en waarmee.</p><p>Tip vóór je live gaat: draai nog een keer de veiligheidscheck, zeker bij gevoelige gegevens.</p>" }
+        ]
       }
     ]
   },
@@ -476,18 +476,18 @@ const LEVELS = {
         ]
       },
       {
-        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
-        intro: "De laatste stap: van werkende app naar iets dat het team kan gebruiken en beoordelen.",
-        preview: {
-          badge:"3", cls:"d3", title:"Dag 3 — Livegang & overdracht",
-          sub:"Van werkende app naar gebruik, feedback en presentatie",
-          items:[
-            "De app <b>live zetten</b>; ook aandacht voor de eigen omgeving (bijv. GitHub Enterprise, Google Cloud).",
-            "Een <b>gebruikerstest</b>: laat een collega de app proberen en verbeter op basis van feedback.",
-            "Een korte <b>demo/pitch</b> van het resultaat — handig voor kennisdeling in het team."
-          ],
-          note: PREVIEW_NOTE
-        }
+        id: "dag3", num: "3", title: "Dag 3 — Livegang & overdracht",
+        intro: "Wat kan de medewerker nu écht opleveren — en hoe borgen we kwaliteit en veiligheid bij livegang?",
+        callout: "<b>Kernboodschap:</b> de medewerker kan een idee nu niet alleen bouwen, maar ook <b>live zetten, laten testen en verbeteren</b> — met oog voor waar de data staat en wie erbij kan.",
+        cards: [
+          { icon:"🎯", title:"Wat het oplevert", html:"<p>De medewerker kan een prototype nu zelfstandig live zetten op een deelbare URL, laten uittesten en doorontwikkelen.</p><p>Een idee wordt zo binnen dagen een werkende, deelbare toepassing — zonder externe bouwer.</p>" },
+          { icon:"☁️", title:"Livegang zonder IT-traject", html:"<p>Publiceren kan binnen minuten (via diensten als Netlify of GitHub Pages). Ideaal om snel te valideren.</p><p>Voor een bedrijfsomgeving geldt: stem met IT af welke repository, omgeving en welk domein gebruikt worden.</p>" },
+          { icon:"🔓", title:"Let op: gratis = vaak openbaar", html:"<p>Gratis publiceren via GitHub Pages betekent doorgaans een <b>openbare</b> (leesbare) code-repository. Privé publiceren vraagt een betaald account.</p><p>Een bewuste afweging, zeker bij bedrijfscode of gevoelige gegevens.</p>" },
+          { icon:"🧪", title:"Testomgeving & AI-functies testen", html:"<p>Advies: een aparte testomgeving vóór productie zodra er echte gebruikers of gevoelige data zijn.</p><p>AI-functies zijn niet voorspelbaar; die test je met “evals” (betrouwbaarheidspercentages) en een menselijke controle — <em>human in the loop</em>.</p>" },
+          { icon:"🤝", title:"Gebruikersgericht verbeteren", html:"<p>De medewerker leert feedback ophalen via een gebruikerstest (observeren, niet vragen) en gericht verbeteren binnen scope.</p><p>Besef: de laatste 20% afwerking kost de meeste moeite — daarom stap voor stap (agile).</p>" },
+          { icon:"🔒", title:"Veiligheid vóór livegang", html:"<p>Herhaalde aanbeveling uit dag 2: draai de ingebouwde beveiligingscontrole (<code>/security-review</code>) voordat iets live gaat.</p><p>Zeker bij gevoelige data of echte gebruikers is dit geen luxe.</p>" },
+          { icon:"🏛️", title:"Overdracht & borging", html:"<p>Werkwijzen en huisstijl zijn te borgen in herbruikbare bouwstenen (bijv. gedeelde instructies als bestand op GitHub), zodat kennis niet bij één persoon blijft.</p><p>Naarmate vertrouwen groeit kan de AI meer zelf doen; het mens-oordeel bij grote keuzes blijft.</p>" }
+        ]
       }
     ]
   },
@@ -496,7 +496,7 @@ const LEVELS = {
   4: {
     short: "AI-liefhebber",
     persona: "geïnteresseerd in AI en werkt er veel mee voor studie en privé. De volledige inhoud, met vaktermen die kort worden toegelicht.",
-    lead: "Klein beginnen, scherp afbakenen, en de AI het hoe laten doen terwijl jij het wat bewaakt. Deze samenvatting bundelt alle onderwerpen van dag 1 (strategie & vangnet) en dag 2 (database, auth & security), en blikt vooruit op dag 3.",
+    lead: "Klein beginnen, scherp afbakenen, en de AI het hoe laten doen terwijl jij het wat bewaakt. Deze samenvatting bundelt alle onderwerpen van dag 1 (strategie & vangnet), dag 2 (database, auth & security) en dag 3 (livegang, deployment & UX).",
     days: [
       {
         id: "dag1", num: "1", title: "Lesstof dag 1",
@@ -537,19 +537,23 @@ const LEVELS = {
         ]
       },
       {
-        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
-        intro: "Kernlijn: een demo mag rammelen, productie niet. De laatste vangnetten, en dan écht live.",
-        preview: {
-          badge:"3", cls:"d3", title:"Dag 3 — Livegang",
-          sub:"Van werkende demo naar een productie-waardige app",
-          items:[
-            "<b>Livegang / deployment</b> — de gastenboek-app live zetten; hosting-opties zoals Netlify en GitHub Pages.",
-            "<b>Je eigen omgeving</b> — voor wie dat heeft: GitHub Enterprise, Google Cloud.",
-            "<b>UX-test</b> — laat je app aan iemand anders zien en verbeter op basis van de feedback.",
-            "<b>Demo- &amp; pitchronde</b> — afsluiten met wat je hebt gebouwd."
-          ],
-          note: PREVIEW_NOTE
-        }
+        id: "dag3", num: "3", title: "Lesstof dag 3 — Livegang",
+        intro: "Van localhost naar een live, deelbare app: hoe internet en hosting werken, twee deploy-routes, de AI laten deployen, en itereren op echte gebruikersfeedback.",
+        callout: "<b>Rode draad van de dag:</b> live gaan kan triviaal makkelijk zijn — de meerwaarde zit in de <b>laatste 20%</b> (afwerking, UX, veiligheid) en in het gedoseerd meer autonomie geven aan je agent.",
+        cards: [
+          { icon:"🌐", title:"Hoe het internet werkt", html:"<p>Het internet is een netwerk van netwerken. Een <b>host</b> is een apparaat aan het net met een <b>IP-adres</b> (een fysiek adres).</p><p><code>localhost</code> = je eigen machine; het getal na de dubbele punt (<code>localhost:3000</code>) is een <b>poort</b> — één host kan meerdere poorten/interfaces draaien.</p>" },
+          { icon:"☁️", title:"Hosting & deployment", html:"<p><b>Hosting</b> = iemand draait jouw host; <b>deployment</b> = het live-gaan-proces (teststraat → review → host).</p><p>Doel van de dag: je hele app in de cloud, met een deelbare URL die je kunt blijven doorontwikkelen.</p>" },
+          { icon:"📄", title:"Statisch vs. dynamisch", html:"<p>Kale HTML = <b>statisch</b>; voeg JavaScript toe en het wordt <b>dynamisch</b> (data ophalen, componenten updaten, interactie).</p><p>Een statische frontend + Supabase host je prima als “statisch”; een eigen Node-servertje niet.</p>" },
+          { icon:"🚀", title:"Deploy-route 1: Netlify Drop", html:"<p>Map slepen → binnen seconden een tijdelijke publieke URL. Geen account, geen git, geen config. Alleen statisch.</p><p>Bewust speels, zodat je voelt hoe makkelijk “live” kan zijn.</p>" },
+          { icon:"🐙", title:"Deploy-route 2: GitHub Pages", html:"<p>Repo → <em>Settings → Pages</em> → branch <code>main</code>, map <code>/(root)</code>. Let op: gratis vereist doorgaans een <b>public</b> repo (code leesbaar); privé = betaald.</p><p>Org-account: je persoonlijke account hangt eronder + houdt eigen ruimte. In een bedrijf: check hoe IT intern deployt.</p>" },
+          { icon:"🔗", title:"Domeinen & DNS", html:"<p>Een URL = protocol + subdomein + hoofddomein + extensie. <b>DNS</b> is het telefoonboek dat een naam aan een IP-adres koppelt.</p><p>Een domein koop je bij een <b>registrar</b> (Cloudflare, Squarespace, Strato). Laat je AI helpen bij kiezen, kopen en de DNS-records zetten.</p>" },
+          { icon:"🔀", title:"Van commit tot productie", html:"<p><b>Commit</b> = lokaal pakketje wijzigingen; <b>push</b> = synchroniseren met de remote. Branches, <code>main</code>/<code>master</code>, feature-branch → <b>pull request</b>.</p><p>Deployment is vaak gekoppeld aan één branch: push → automatisch een nieuwe versie live (bijv. Google Cloud Build/Run).</p>" },
+          { icon:"🤖", title:"De AI laten deployen (Netlify-MCP)", html:"<p>Power-move: de agent deployt zélf en leest zijn eigen <b>deploy-logs</b> om fouten op te lossen. Bijna elke serieuze host heeft nu een eigen MCP.</p><p>Je <code>sb_publishable_...</code>-key mag zichtbaar in de repo; een <code>sb_secret_...</code>-key <b>nooit</b>.</p>" },
+          { icon:"🧪", title:"Testomgevingen & AI testen", html:"<p>Zet een aparte testomgeving op vóór productie zodra er echte gebruikers of gevoelige data zijn.</p><p>AI is niet-deterministisch → test met <b>eval frameworks</b> (een reeks prompts, betrouwbaarheids-%) i.p.v. goed/fout. Bij AI-content: <em>human in the loop</em>.</p>" },
+          { icon:"🎯", title:"UX & de laatste 20%", html:"<p>AI zet zo een 80%-interface neer — dat is maar 20% van het werk. De laatste 20% (duidelijkheid, snelheid, foutmeldingen, logs) kost 80% van de energie: de <b>omgekeerde Pareto</b>.</p><p>Denk groot, bouw klein (<em>agile</em>). En onthoud: een app bouwen mét AI ≠ AI ín je app bouwen.</p>" },
+          { icon:"🤝", title:"Gebruikerstest & feedbackknop", html:"<p>Ruil apps en observeer <b>gedrag</b> (aarzeling, misklikken), niet alleen meningen. Neem op → transcript → Claude → feedbacklus, binnen je scope.</p><p>Een <b>feedbackknop</b> in de app (screenshot + tekst) verlaagt de drempel enorm en levert sneller bruikbare input.</p>" },
+          { icon:"🎨", title:"Skills, huisstijl & claude.ai/design", html:"<p>Een <b>skill</b> is een herbruikbare instructie-set (deelbaar via team-Claude of als markdown op GitHub). Huisstijl borg je via een design-map of een <b>moodboard</b> (HTML/CSS-componenten).</p><p><b>claude.ai/design</b> voor ontwerp + handoff naar Claude Code. Draai vóór livegang je <code>/security-review</code>.</p>" }
+        ]
       }
     ]
   },
@@ -558,7 +562,7 @@ const LEVELS = {
   5: {
     short: "Vibe coder",
     persona: "voor developers die dagelijks vibe coden. Kort en technisch, met commando's, tools en de scherpe randjes — geen uitleg van de basics.",
-    lead: "Compacte, technische recap van dag 1 & 2. Commando's, tool-namen, RLS-gotchas en de prompts waar het om draaide. Basics worden overgeslagen.",
+    lead: "Compacte, technische recap van dag 1, 2 & 3. Commando's, tool-namen, RLS-gotchas, deploy-routes en de prompts waar het om draaide. Basics worden overgeslagen.",
     days: [
       {
         id: "dag1", num: "1", title: "Dag 1 — Harness, strategie & vangnet",
@@ -591,18 +595,21 @@ const LEVELS = {
         ]
       },
       {
-        id: "vervolg", num: "3", title: "Vooruitblik: dag 3",
-        intro: "Demo mag rammelen, prod niet. Deploy + verify + ship.",
-        preview: {
-          badge:"3", cls:"d3", title:"Dag 3 — Deploy & ship",
-          sub:"Van localhost naar live",
-          items:[
-            "<b>Deploy</b> — Netlify / GitHub Pages / Vercel; eigen omgeving (GH Enterprise, GCloud). Prod-secrets in host-env, niet lokaal.",
-            "<b>Verify</b> — test als echte (en niet-ingelogde) user; open endpoints, IDOR, missing-token, RLS-coverage.",
-            "<b>UX-test + pitch</b> — feedback loop en demo-ronde."
-          ],
-          note: PREVIEW_NOTE
-        }
+        id: "dag3", num: "3", title: "Dag 3 — Deploy, verify & ship",
+        intro: "Van localhost naar live: hosting-basics, twee deploy-routes, agent-driven deploy, UX-loop en de ship-check.",
+        callout: "<b>TL;DR:</b> static → Netlify Drop / GH Pages; échte app → <b>Netlify-MCP</b> (agent leest z'n eigen deploy-logs). Publishable key mag public, secret nooit. Dan UX-loop + <code>/security-review</code> → ship.",
+        cards: [
+          { icon:"🌐", title:"Networking basics", html:"<p>Host = device aan 't net met een IP. <code>localhost</code> = loopback naar je eigen machine. Poort = interface achter een host (<code>localhost:3000</code>).</p><p>Internet = netwerk van netwerken; protocollen regelen de communicatie.</p>" },
+          { icon:"🚀", title:"Deploy-routes", html:"<p><b>Netlify Drop</b> — drag map → instant public URL, no account/git, static-only.</p><p><b>GitHub Pages</b> — repo → Settings → Pages → <code>main</code> <code>/(root)</code>; gratis = <b>public repo</b>. Static frontend + Supabase = prima; eigen Node-server niet.</p>" },
+          { icon:"🤖", title:"Netlify-MCP deploy", tag:"power-move", html:"<p><code>claude mcp add netlify -- npx -y @netlify/mcp</code> → <code>exit</code> → <code>claude --resume</code> → <code>/mcp</code> → auth (browser-login).</p><p>Agent deployt + leest deploy-logs + fixt. <code>sb_publishable_...</code> mag public; <code>sb_secret_...</code> nooit online. Bijna elke host heeft nu een MCP.</p>" },
+          { icon:"🔀", title:"Deploy-pipelines", html:"<p>commit (lokaal) → push (remote) → branch-triggered deploy. <code>main</code>/<code>master</code>, feature-branch → PR.</p><p>GCloud Build/Run: push → auto-build → live. Git-tags/changelogs minder kritisch met AI — tenzij echt productiewaardig.</p>" },
+          { icon:"🔗", title:"Domain & DNS", html:"<p>URL = protocol + sub + hoofddomein + TLD. DNS = naam → IP (het telefoonboek).</p><p>Registrar: Cloudflare / Squarespace / Strato. Laat de AI DNS-records zetten en 't domein koppelen.</p>" },
+          { icon:"🧪", title:"Testing & envs", html:"<p>Aparte staging vóór prod zodra er echte users / gevoelige data zijn.</p><p>Non-deterministische AI → <b>eval frameworks</b> (N prompts, confidence-%) i.p.v. pass/fail. Human-in-the-loop op AI-output.</p>" },
+          { icon:"📈", title:"Meer agent-autonomie", html:"<p>Schuif het mandaat op naarmate 't vertrouwen groeit: deploy-logs-toegang + browser-control.</p><p>Via <b>agent-browser CLI</b>, <b>Chrome DevTools-MCP</b> of <b>Claude for Chrome</b> — agent test de live site zelf (console-fouten, echte writes).</p>" },
+          { icon:"🤝", title:"UX-loop", html:"<p>Omgekeerde Pareto: 80%-UI = 20% werk; de rest kost 80%. Denk groot, ship klein (agile).</p><p>Ruil-test: observeer gedrag, niet meningen. Record → transcript → Claude → gerankte fixlist (binnen scope). In-app <b>feedbackknop</b> (screenshot+tekst) = laagste drempel.</p>" },
+          { icon:"🎨", title:"Skills & huisstijl", html:"<p>Skill = herbruikbare instructieset (deel via team-Claude of <code>.md</code> op GitHub; agent pakt 'm auto-matisch).</p><p>Huisstijl: design-map of moodboard (HTML+CSS componentenset). <b>claude.ai/design</b> → export → handoff naar Claude Code.</p>" },
+          { icon:"🔒", title:"Ship-check", tag:"vóór livegang", html:"<p><code>/security-review</code> draaien voor je live gaat — de meesten hadden 'm nog niet gedraaid. RLS/secrets-recap uit dag 2 blijft staan.</p><p>Certificaat, slot-demo (1–2 min: wat, voor wie, waarmee), done. Rode draad: begrijp wat er onder de motorkap gebeurt, dan bouw je zelfstandig verder.</p>" }
+        ]
       }
     ]
   }
@@ -653,7 +660,7 @@ function render() {
   document.getElementById("persona").innerHTML =
     "<b>Niveau " + current + " — " + L.short + ".</b> " + L.persona;
   document.getElementById("footerNote").innerHTML =
-    "Met AI gegenereerd · dag 1 &amp; 2 van 3 · niveau " + current;
+    "Met AI gegenereerd · dag 1, 2 &amp; 3 · niveau " + current;
 
   let html = "";
   L.days.forEach(function (day) {
